@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitamins Flashcards (171–190)</title>
+
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#1e3a8a;
+  --accent2:#2563eb;
+  --muted:#6b7280;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  margin:0;
+  padding:25px;
+}
+
+h1{
+  text-align:center;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.controls{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+button{
+  padding:8px 14px;
+  margin:5px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent2);
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+.progress{
+  text-align:center;
+  margin-top:10px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.card{
+  perspective:1000px;
+}
+
+.inner{
+  position:relative;
+  height:170px;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+
+.card.flip .inner{
+  transform:rotateY(180deg);
+}
+
+.face{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:14px;
+  backface-visibility:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.front{
+  background:white;
+  color:var(--accent);
+}
+
+.back{
+  background:var(--accent2);
+  color:white;
+  transform:rotateY(180deg);
+}
+
+.qnum{
+  position:absolute;
+  top:8px;
+  left:10px;
+  font-size:12px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Vitamins Flashcards</h1>
+<div class="subtitle">Click a card to reveal the answer (Questions 171–190)</div>
+
+<div class="controls">
+  <button onclick="shuffleCards()">Shuffle</button>
+  <button onclick="resetCards()">Reset</button>
+</div>
+
+<div class="progress" id="progress">0 / 20 revealed</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+const data = [
+{q:"Vitamin A deficiency?",a:"Night Blindness"},
+{q:"Vitamin B1 deficiency?",a:"Beriberi"},
+{q:"Vitamin B2 deficiency?",a:"Skin Disorders"},
+{q:"Vitamin B3 deficiency?",a:"Pellagra"},
+{q:"Vitamin B12 deficiency?",a:"Anemia"},
+{q:"Vitamin C deficiency?",a:"Scurvy"},
+{q:"Vitamin D deficiency?",a:"Rickets"},
+{q:"Vitamin E helps in?",a:"Skin protection"},
+{q:"Vitamin K helps in?",a:"Blood clotting"},
+{q:"Vitamin A is good for?",a:"Eyes"},
+{q:"Vitamin D is good for?",a:"Bones"},
+{q:"Vitamin C source?",a:"Citrus fruits"},
+{q:"Vitamin B12 source?",a:"Milk"},
+{q:"Vitamin A source?",a:"Carrot"},
+{q:"Vitamin D source?",a:"Sunlight"},
+{q:"Fat soluble vitamins?",a:"A, D, E, K"},
+{q:"Water soluble vitamins?",a:"B, C"},
+{q:"Vitamin B9 is?",a:"Folic Acid"},
+{q:"Vitamin B7 is?",a:"Biotin"},
+{q:"Vitamin B6 deficiency?",a:"Anemia"}
+];
+
+const grid = document.getElementById("grid");
+
+function renderCards(){
+  grid.innerHTML="";
+  data.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <div class="inner">
+        <div class="face front">
+          <div class="qnum">${index+1}.</div>
+          ${item.q}
+        </div>
+        <div class="face back">
+          ${item.a}
+        </div>
+      </div>
+    `;
+    card.onclick=()=>{
+      card.classList.toggle("flip");
+      updateProgress();
+    };
+    grid.appendChild(card);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const flipped=document.querySelectorAll(".card.flip").length;
+  document.getElementById("progress").innerText=
+  flipped+" / "+data.length+" revealed";
+}
+
+function shuffleCards(){
+  data.sort(()=>Math.random()-0.5);
+  renderCards();
+}
+
+function resetCards(){
+  renderCards();
+}
+
+renderCards();
+
+</script>
+
+</body>
+</html>
